@@ -66,6 +66,8 @@ const parsePositiveIntEnv = (key: string, fallback: number): number => {
 
 /**
  * Shared runtime configuration loaded from environment variables.
+ * DATABASE_URL, ASB_CONNECTION_STRING, and APPLICATIONINSIGHTS_CONNECTION_STRING
+ * are injected by loadKeyVaultSecrets() before this module is imported.
  */
 export const config = {
   DATABASE_URL: normalizeDatabaseUrl(getRequiredEnv('DATABASE_URL')),

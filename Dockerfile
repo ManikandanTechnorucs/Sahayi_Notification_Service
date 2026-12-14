@@ -1,6 +1,6 @@
 # apps/reminder-service/Dockerfile
 
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
@@ -12,6 +12,6 @@ COPY . .
 
 RUN npx prisma generate
 
-EXPOSE 3003
+EXPOSE 3004
 
-CMD ["npx", "ts-node", "src/server.ts"]
+CMD ["node", "--use-system-ca", "-r", "ts-node/register", "src/main.ts"]
